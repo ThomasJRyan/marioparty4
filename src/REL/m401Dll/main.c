@@ -2063,25 +2063,25 @@ void UpdateFallingObject(OMOBJ *object);
 
 void CreateFallingObject(OMOBJ *object)
 {
-    FallingObjectWork *FallingObjectWork;
+    FallingObjectWork *fallingObjectWork;
     object->data = HuMemDirectMallocNum(HEAP_HEAP, sizeof(FallingObjectWork), HU_MEMNUM_OVL);
-    FallingObjectWork = object->data;
-    FallingObjectWork->objectVelocity.x = 0;
-    FallingObjectWork->objectVelocity.y = 200;
-    FallingObjectWork->objectVelocity.z = 0;
-    FallingObjectWork->effectCooldown = 0;
-    FallingObjectWork->stateTimer = 100;
-    FallingObjectWork->objectPosition.x = 0;
-    FallingObjectWork->objectPosition.y = 200;
-    FallingObjectWork->effectState = 0;
-    FallingObjectWork->effectValue = 0;
+    fallingObjectWork = object->data;
+    fallingObjectWork->objectVelocity.x = 0;
+    fallingObjectWork->objectVelocity.y = 200;
+    fallingObjectWork->objectVelocity.z = 0;
+    fallingObjectWork->effectCooldown = 0;
+    fallingObjectWork->stateTimer = 100;
+    fallingObjectWork->objectPosition.x = 0;
+    fallingObjectWork->objectPosition.y = 200;
+    fallingObjectWork->effectState = 0;
+    fallingObjectWork->effectValue = 0;
     object->mdlId[0] = Hu3DModelCreateFile(DATA_MAKE_NUM(DATADIR_M401, 0x0B));
     Hu3DModelClusterAttrSet(object->mdlId[0], 0, 0xC0000001);
     Hu3DModelAttrSet(object->mdlId[0], HU3D_ATTR_DISPOFF);
     Hu3DModelAmbSet(object->mdlId[0], 0.6f, 0.6f, 0.6f);
     Hu3DModelShadowSet(object->mdlId[0]);
-    FallingObjectWork->objectState = 0;
-    FallingObjectWork->stateTimer = 180;
+    fallingObjectWork->objectState = 0;
+    fallingObjectWork->stateTimer = 180;
     omSetTra(object, 0, 200, 200);
     omSetRot(object, 0, 180, 0);
     object->objFunc = UpdateFallingObject;
@@ -2748,7 +2748,7 @@ void UpdateStartCountdown(OMOBJ *object)
                 for (playerIndex = 0; playerIndex < 4; playerIndex++) {
                     playerWork = playerObjects[playerIndex]->data;
                     playerWork->movementParameters.z = 0;
-                    playerWork->targetPosition.z = 800;
+                    playerWork->worldPosition.z = 800;
                     playerObjects[playerIndex]->objFunc = UpdatePlayerControl;
                     object->trans.x = object->trans.y = object->trans.z = 0;
                 }
